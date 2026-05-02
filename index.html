@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yu-Gi-Oh! Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- React loaded via CDN — no build tool needed -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+  <!-- SECTION 1: Home — shown by default -->
+  <div id="home" class="section">
+    <div class="hero">
+      <div class="logo">🃏</div>
+      <h1>Yu-Gi-Oh! Quiz</h1>
+      <p>Test your knowledge of the card game!</p>
+      <!-- data- attribute read by JavaScript to know which section to show -->
+      <button class="btn" data-target="quiz" onclick="showSection(this)">
+        Start Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Quiz — React mounts here -->
+  <div id="quiz" class="section" style="display:none;">
+    <div id="react-root"></div>
+    <button class="btn-back" data-target="home" onclick="showSection(this)">
+      ← Back to Home
+    </button>
+  </div>
+
+  <!-- SECTION 3: Leaderboard — shown after quiz -->
+  <div id="leaderboard" class="section" style="display:none;">
+    <div class="hero">
+      <div class="logo">🏆</div>
+      <h1>Leaderboard</h1>
+      <p id="final-score-text"></p>
+      <button class="btn" data-target="home" onclick="showSection(this)">
+        Play Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Back to top button — shown when user scrolls down -->
+  <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    ↑ Top
+  </button>
+
+  <script type="text/babel" src="app.js"></script>
+</body>
+</html>

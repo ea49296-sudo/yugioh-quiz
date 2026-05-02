@@ -1,0 +1,180 @@
+/* Base styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #1a0a2e;
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* Sections — shown/hidden via JavaScript */
+.section {
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hero section on home and leaderboard */
+.hero {
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.logo { font-size: 80px; margin-bottom: 16px; }
+
+h1 {
+  font-size: 42px;
+  font-weight: 800;
+  color: #ffd700;
+  margin-bottom: 12px;
+}
+
+p { font-size: 18px; color: #aaa; margin-bottom: 32px; }
+
+/* Buttons */
+.btn {
+  background: #7b2d8b;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 40px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  /* CSS transition — smooth colour change on hover */
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: #9b3dab;
+  transform: scale(1.05);
+}
+
+.btn-back {
+  background: transparent;
+  color: #bb88ff;
+  border: 1.5px solid #7b2d8b;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: background 0.3s ease;
+}
+
+.btn-back:hover { background: #2a1a3e; }
+
+/* Quiz card */
+.quiz-card {
+  background: #2a1a3e;
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  /* CSS animation — card slides in */
+  animation: slideUp 0.4s ease;
+}
+
+.question-number {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.question-text {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffd700;
+  margin-bottom: 28px;
+  line-height: 1.4;
+}
+
+/* Answer buttons */
+.answers { display: flex; flex-direction: column; gap: 12px; }
+
+.answer-btn {
+  background: #1a0a2e;
+  color: #fff;
+  border: 2px solid #3a2a4e;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.answer-btn:hover { border-color: #7b2d8b; background: #2a1a3e; }
+
+/* Correct and incorrect states — class added dynamically */
+.answer-btn.correct {
+  border-color: #4caf50;
+  background: #1a3a1a;
+  color: #4caf50;
+}
+
+.answer-btn.incorrect {
+  border-color: #f44336;
+  background: #3a1a1a;
+  color: #f44336;
+}
+
+/* Score bar */
+.score-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto 24px;
+}
+
+.score-text { font-size: 16px; color: #ffd700; font-weight: 700; }
+.progress { font-size: 14px; color: #888; }
+
+/* Win screen */
+.win-screen {
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.win-emoji { font-size: 80px; margin-bottom: 16px; }
+.win-title { font-size: 36px; font-weight: 800; color: #ffd700; }
+.win-sub { font-size: 18px; color: #aaa; margin: 12px 0 32px; }
+
+/* Back to top button */
+#back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #7b2d8b;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+  transition: opacity 0.3s ease;
+  z-index: 999;
+}
+
+/* CSS Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
